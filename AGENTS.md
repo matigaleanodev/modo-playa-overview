@@ -7,7 +7,8 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 ## Alcance y fuentes
 
 - Repositorio de documentación de arquitectura; no contiene el runtime del producto.
-- README presenta límites y repositorios participantes; docs/ desarrolla overview y arquitectura.
+- README presenta el producto, sus funcionalidades, repositorios y stack; docs/architecture desarrolla flujos y responsabilidades.
+- assets/ contiene el header, las capturas del catálogo y la imagen para la previsualización social.
 - diagrams/ contiene material visual y referencias a sus fuentes.
 - Confirmar contratos en los repositorios de implementación antes de cambiar relaciones.
 - La especificación del diagrama enlazado en el README vive en diagrams/.
