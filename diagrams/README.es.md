@@ -6,4 +6,4 @@
 
 GitHub muestra el HTML como código. Descargalo para abrir el visor en el navegador. El diagrama usa términos en español y acompaña ambos idiomas del README.
 
-Para actualizarlo, regenerá el HTML y el PNG desde el JSON y verificá que sus relaciones coincidan con las [fuentes técnicas](../docs/04-evidence.es.md).
+Para actualizarlo, regenerá el HTML con Archify y el PNG desde su visor y verificá que sus relaciones coincidan con la [arquitectura](../docs/architecture.es.md).

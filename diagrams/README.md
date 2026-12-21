@@ -6,4 +6,4 @@
 
 GitHub displays the HTML as source. Download it to open the viewer in a browser. The diagram uses Spanish labels and accompanies both README editions.
 
-Regenerate the HTML and PNG from the JSON when changing the diagram, and check the relationships against the [technical sources](../docs/04-evidence.md).
+Regenerate the HTML with Archify and the PNG from its viewer when changing the diagram, and check the relationships against the [architecture](../docs/architecture.md).
