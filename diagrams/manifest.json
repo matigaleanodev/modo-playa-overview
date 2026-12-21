@@ -13,5 +13,20 @@
       "url": "https://github.com/matigaleanodev/modo-playa-api-cloud.git",
       "revision": "4cd19ee3eb91d04612b6234645feda98bab52bbf"
     }
+  },
+  {
+    "slug": "modo-playa-ecosystem-en",
+    "title": "Modo Playa · catalog, administration and images",
+    "type": "architecture",
+    "source": "modo-playa-ecosystem.en.architecture.json",
+    "artifact": "rendered/modo-playa-ecosystem.en.html",
+    "preview": "rendered/modo-playa-ecosystem.en.png",
+    "specificationSha256": "799381c0cc5620a0c09f779b563f3cd28ab7ce95d3a77b9a1187e2493060c784",
+    "artifactSha256": "1cd97e40e6413d3b35567814f5984fe6a842945a7a596d00722432dc40d011c6",
+    "previewSha256": "03a046b18543177fb0be1e4549bb7ea7d20463c3249dd1b7abd759d31fe114ba",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/modo-playa-api-cloud.git",
+      "revision": "4cd19ee3eb91d04612b6234645feda98bab52bbf"
+    }
   }
 ]
