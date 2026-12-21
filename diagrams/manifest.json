@@ -6,9 +6,9 @@
     "source": "modo-playa-ecosystem.architecture.json",
     "artifact": "rendered/modo-playa-ecosystem.html",
     "preview": "rendered/modo-playa-ecosystem.png",
-    "specificationSha256": "776fdaf662d6270c17e48b8c210b510cf5c4d5431f5b6665914dbf45a47c7c2d",
-    "artifactSha256": "5081eed69e22226eb2d8fe297b6f3eb7ba75da3a7f0496f2adc17a894e4749b3",
-    "previewSha256": "2e0e420ea47983a54ee951bf17b65d8019a6f38e57f707b80a15ca7fdfc4a5a0",
+    "specificationSha256": "e46a3e079a27b21409696fe48765ec4cda2817dfd9621a99140c1f2e091d1944",
+    "artifactSha256": "1f9217a5cea400bb36c417bb65a2ceba4406d193166bf4818d7ef419fd8660e2",
+    "previewSha256": "2f3ca1a128dae1ef6409278ebe1a41bb54c1d64ddd5afe8ceec54ca5ca04dd90",
     "repository": {
       "url": "https://github.com/matigaleanodev/modo-playa-api-cloud.git",
       "revision": "4cd19ee3eb91d04612b6234645feda98bab52bbf"
