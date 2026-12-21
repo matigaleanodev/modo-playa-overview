@@ -1,4 +1,4 @@
-# modo-playa-platform
+# modo-playa-overview
 
 ## Contexto de trabajo
 

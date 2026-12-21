@@ -2,6 +2,8 @@
   <img src="assets/header.png" alt="Modo Playa" width="100%" />
 </p>
 
+# Modo Playa Overview
+
 <p align="center">
   <a href="README.es.md">Español</a> ·
   <a href="https://modo-playa-app.web.app/"><strong>Open the catalog</strong></a> ·
