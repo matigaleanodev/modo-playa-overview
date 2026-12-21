@@ -2,7 +2,7 @@
 
 [English](architecture.md) · [Volver al README](../README.es.md)
 
-[![Diagrama de arquitectura de Modo Playa](../diagrams/rendered/modo-playa-ecosystem.png)](../diagrams/README.es.md)
+[![Diagrama de arquitectura de Modo Playa](../diagrams/rendered/modo-playa-ecosystem.png)](https://matiasgaleano.dev/architecture/modo-playa/es)
 
 ## Componentes
 

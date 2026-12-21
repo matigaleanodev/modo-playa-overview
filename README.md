@@ -51,7 +51,7 @@ This repository documents the whole system. The code lives in each component's r
 
 ## Architecture
 
-[![Modo Playa architecture diagram](diagrams/rendered/modo-playa-ecosystem.png)](docs/architecture.md)
+[![Modo Playa architecture diagram](diagrams/rendered/modo-playa-ecosystem.png)](https://matiasgaleano.dev/architecture/modo-playa/en)
 
 Both clients use the same contract at `api-playa.matiasgaleano.dev`. CloudFront picks an origin by path: JSON routes go to API Gateway and Lambda functions split by domain, while lodging management and images go to a Lambda Web Function with native HTTP that accepts multipart uploads. MongoDB stores the data and Cloudflare R2 stores the processed images.
 
