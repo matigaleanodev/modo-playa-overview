@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Modo Playa · catalog, administration and images",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/modo-playa-api-cloud.git",
+      "revision": "4cd19ee3eb91d04612b6234645feda98bab52bbf"
+    },
+    "output": "diagrams/rendered/modo-playa-ecosystem.en.html"
+  },
+  "components": [
+    {
+      "id": "catalog",
+      "type": "frontend",
+      "label": "Public catalog",
+      "sublabel": "Lodgings and destinations",
+      "pos": [
+        40,
+        65
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 15,
+          "end_line": 15,
+          "label": "Public client"
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "frontend",
+      "label": "Administration panel",
+      "sublabel": "Owner-scoped operations",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 15,
+          "label": "Administration client and authorization"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "CloudFront",
+      "sublabel": "Selects the origin by path",
+      "pos": [
+        340,
+        180
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 11,
+          "end_line": 13,
+          "label": "Entry routing"
+        }
+      ]
+    },
+    {
+      "id": "json-api",
+      "type": "backend",
+      "label": "API Gateway + Lambda",
+      "sublabel": "Catalog, identity and management",
+      "pos": [
+        655,
+        65
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 11,
+          "end_line": 13,
+          "label": "JSON routes and functions"
+        }
+      ]
+    },
+    {
+      "id": "media-api",
+      "type": "backend",
+      "label": "Lambda Web Function",
+      "sublabel": "Lodgings and images",
+      "pos": [
+        655,
+        300
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 15,
+          "label": "Image runtime"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "type": "external",
+      "label": "External services",
+      "sublabel": "Resend · Open-Meteo · Sunrise-Sunset",
+      "pos": [
+        985,
+        40
+      ],
+      "size": [
+        205,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 15,
+          "end_line": 15,
+          "label": "Email and destination context"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "Owner-scoped data",
+      "pos": [
+        985,
+        180
+      ],
+      "size": [
+        205,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 11,
+          "end_line": 15,
+          "label": "API persistence"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "cloud",
+      "label": "Cloudflare R2",
+      "sublabel": "Processed images",
+      "pos": [
+        985,
+        320
+      ],
+      "size": [
+        205,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 15,
+          "end_line": 15,
+          "label": "Image storage"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "browse",
+      "from": "catalog",
+      "to": "edge",
+      "label": "Public browsing"
+    },
+    {
+      "id": "manage",
+      "from": "admin",
+      "to": "edge",
+      "label": "JWT"
+    },
+    {
+      "id": "json",
+      "from": "edge",
+      "to": "json-api",
+      "label": "JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "media",
+      "from": "edge",
+      "to": "media-api",
+      "label": "Multipart",
+      "variant": "emphasis"
+    },
+    {
+      "id": "context",
+      "from": "json-api",
+      "to": "services",
+      "label": "Email and weather"
+    },
+    {
+      "id": "records",
+      "from": "json-api",
+      "to": "data",
+      "label": "Reads and writes"
+    },
+    {
+      "id": "lodging-records",
+      "from": "media-api",
+      "to": "data",
+      "label": "Lodgings"
+    },
+    {
+      "id": "image-write",
+      "from": "media-api",
+      "to": "r2",
+      "label": "Stores WebP"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "One contract",
+      "items": [
+        "The catalog and the panel use the same logical API.",
+        "The backend enforces role and owner scope."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Image uploads",
+      "items": [
+        "The native HTTP origin accepts multipart uploads of up to 10 MiB per lodging and 5 MiB per profile.",
+        "The API validates them, processes them with Sharp and stores the images in R2."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Recovery",
+      "items": [
+        "The NestJS implementation keeps the client contract and can serve the API domain with no client changes."
+      ]
+    }
+  ]
+}
