@@ -41,7 +41,7 @@
       "sublabel": "Operaciones por propietario",
       "pos": [
         40,
-        260
+        300
       ],
       "size": [
         210,
@@ -63,7 +63,7 @@
       "sublabel": "Selecciona origen por ruta",
       "pos": [
         340,
-        165
+        180
       ],
       "size": [
         210,
@@ -104,10 +104,10 @@
       "id": "media-api",
       "type": "backend",
       "label": "Lambda Web Function",
-      "sublabel": "Multipart y procesamiento Sharp",
+      "sublabel": "Alojamientos e imágenes",
       "pos": [
         655,
-        260
+        300
       ],
       "size": [
         220,
@@ -123,13 +123,35 @@
       ]
     },
     {
+      "id": "services",
+      "type": "external",
+      "label": "Servicios externos",
+      "sublabel": "Resend · Open-Meteo · Sunrise-Sunset",
+      "pos": [
+        985,
+        40
+      ],
+      "size": [
+        205,
+        78
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 15,
+          "end_line": 15,
+          "label": "Correo y contexto de destinos"
+        }
+      ]
+    },
+    {
       "id": "data",
       "type": "database",
       "label": "MongoDB",
-      "sublabel": "Registros y ownership",
+      "sublabel": "Datos por propietario",
       "pos": [
         985,
-        65
+        180
       ],
       "size": [
         205,
@@ -151,7 +173,7 @@
       "sublabel": "Imágenes procesadas",
       "pos": [
         985,
-        260
+        320
       ],
       "size": [
         205,
@@ -195,10 +217,22 @@
       "variant": "emphasis"
     },
     {
+      "id": "context",
+      "from": "json-api",
+      "to": "services",
+      "label": "Correo y clima"
+    },
+    {
       "id": "records",
       "from": "json-api",
       "to": "data",
       "label": "Lee y escribe"
+    },
+    {
+      "id": "lodging-records",
+      "from": "media-api",
+      "to": "data",
+      "label": "Alojamientos"
     },
     {
       "id": "image-write",
@@ -220,15 +254,15 @@
       "dot": "emerald",
       "title": "Carga de imágenes",
       "items": [
-        "El origen HTTP nativo conserva los límites multipart del contrato.",
-        "La API valida, procesa y almacena las imágenes."
+        "El origen HTTP nativo recibe multipart de hasta 10 MiB por alojamiento y 5 MiB por perfil.",
+        "La API valida, procesa con Sharp y guarda las imágenes en R2."
       ]
     },
     {
       "dot": "rose",
       "title": "Recuperación",
       "items": [
-        "NestJS/EC2 conserva el contrato de clientes como alternativa al backend CDK."
+        "La implementación NestJS conserva el contrato de clientes y puede atender el dominio de la API sin cambios en los clientes."
       ]
     }
   ]

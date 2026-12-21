@@ -15,8 +15,8 @@ This repository documents the whole system. The code lives in each component's r
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/catalog.jpg" alt="Lodging catalog" /></td>
-    <td width="50%"><img src="assets/destinations.jpg" alt="Destination with weather, sun times and points of interest" /></td>
+    <td width="50%" valign="top"><img src="assets/catalog.jpg" alt="Lodging catalog" /></td>
+    <td width="50%" valign="top"><img src="assets/destinations.jpg" alt="Destination with weather, sun times and points of interest" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Catalog with search and filters</sub></td>

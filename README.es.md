@@ -15,8 +15,8 @@ Este repositorio documenta el sistema completo. El código vive en el repositori
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/catalog.jpg" alt="Catálogo de alojamientos" /></td>
-    <td width="50%"><img src="assets/destinations.jpg" alt="Destino con clima, sol y puntos de interés" /></td>
+    <td width="50%" valign="top"><img src="assets/catalog.jpg" alt="Catálogo de alojamientos" /></td>
+    <td width="50%" valign="top"><img src="assets/destinations.jpg" alt="Destino con clima, sol y puntos de interés" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Catálogo con búsqueda y filtros</sub></td>
